@@ -1,0 +1,128 @@
+def create_character():
+    """Function to create a new character from the user's selections."""
+    
+    print("=" * 40)
+    print(f"{'CHARACTER CREATION':^24}")
+    print("=" * 40)
+    name = get_name()
+    race = get_race()
+    job = get_job()
+    background = get_background()
+    
+    character = {
+        "name" : name,
+        "race" : race,
+        "job" : job,
+        "background" : background
+    }
+    return character
+    
+def get_name():
+    """Validates to make sure user entered something for a name and returns it."""
+    
+    while True:
+        name = input("Enter your character's name: ").strip()
+        if name != "":
+            return name
+        else:
+            print("Invalid input. Please enter a name.")
+            
+def get_race():
+    """Validates and gets user's selected race."""
+    print("\nAVAILABLE RACES")
+    print("-" * 40)
+    
+    print("[1] Human")
+    print("[2] Elf")
+    print("[3] Dwarf")
+    print("[4] Goblin")
+    races = ["Human", "Elf", "Dwarf", "Goblin"]    
+    
+    while True:
+        race_choice = input("\nSelect your race: ").strip()
+        if race_choice in ["1", "2", "3", "4"]:
+            return races[int(race_choice) - 1]
+        else:
+            print("Selection invalid. Please select a number from list above.")
+            
+def get_job():
+    """Validates and gets user's selected job."""
+    print("\nAVAILABLE JOBS")
+    print("-" * 40)
+    
+    print("[1] Warrior - Sword and Shield")
+    print("[2] Rogue - Cloak and Daggers")
+    print("[3] Wizard - Staff and Grimoire")
+    print("[4] Ranger - Bow and Arrows")
+    jobs = ["Warrior", "Rogue", "Wizard", "Ranger"]    
+    
+    while True:
+        job_choice = input("\nSelect your job: ").strip()
+        if job_choice in ["1", "2", "3", "4"]:
+            return jobs[int(job_choice) - 1]
+        else:
+            print("Selection invalid. Please select a number from list above.")
+            
+def get_background():
+    """Validates and gets user's selected background."""
+    print("\nAVAILABLE BACKGROUNDS")
+    print("-" * 40)
+    
+    print("[1] Wanderer - With no place to call home, you found that the world itself was the only real home you needed.")
+    print("[2] Mercenary - Life on a battlefield consisting of constant war and bloodshed has tempered your spirit and body.")
+    print("[3] Noble - 	Living on the stage of high society has taught you to be as cunning as you are proud.")
+    print("[4] Scholar - Your thirst for knowledge led you to abandon most earthly ambitions in pursuit of expanding your mind.")
+    print("[5] Slums - 	Being dealt a bad hand in life forced you to learn how to manipulate that hand to obtain a life worth living.")
+    print("[6] Commoner - 	You've lived a common life. Nothing particularly good or bad has happened to you, yet the potential you hold is limitless.")
+    backgrounds = ["Wanderer", "Mercenary", "Noble", "Scholar", "Slums", "Commoner"]
+    
+    while True:
+        background_choice = input("\nSelect your background: ").strip()
+        if background_choice in ["1", "2", "3", "4", "5", "6"]:
+            return backgrounds[int(background_choice) - 1]
+        else:
+            print("Selection invalid. Please select a number from list above.")
+            
+def get_base_stats(job):
+    """Returns base stats based on user's selected job"""
+    #All stats added equal 60 points.
+    
+    match job:
+        case "Warrior":
+            return {
+                "STR": 15,
+                "DEX": 10,
+                "CON": 15,
+                "INT": 5,
+                "WIS": 5,
+                "CHA": 10
+            }
+        case "Rogue":
+            return {
+                "STR": 8,
+                "DEX": 18,
+                "CON": 8,
+                "INT": 8,
+                "WIS": 6,
+                "CHA": 12
+            }
+        case "Wizard":
+            return {
+                "STR": 5,
+                "DEX": 7,
+                "CON": 8,
+                "INT": 20,
+                "WIS": 15,
+                "CHA": 5
+            }
+        case "Ranger":
+            return {
+                "STR": 10,
+                "DEX": 15,
+                "CON": 10,
+                "INT": 5,
+                "WIS": 15,
+                "CHA": 5
+            }
+            
+    

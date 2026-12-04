@@ -1,0 +1,48 @@
+# ==================================================
+# Program: Uniborne
+# Description: A retro-style interative character sheet meant to allow a user to track their character using pop up gui. 
+# Stylization of very old retro RPG games using Unicode as a base design. 
+# Author: Christopher Munoz
+# Date: 12/2/2026
+# ==================================================
+import character 
+
+def display_menu():
+    """Displays the start up terminal for the program."""
+    
+    print("=" * 40)
+    print(f"{'UNIBORNE':^20}")
+    print("=" * 40)
+    print("\n[1] New Character")
+    print("[2] Load Existing Character")
+    print("[3] Exit\n")
+    print("=" * 40)
+    
+def get_menu_choices():
+    """Retrieves and validates the user's menu choice"""
+    
+    while True:
+        choice = input("Enter your selection: ").strip()
+        if choice in ["1", "2", "3"]:
+            return choice
+        else:
+            print("Invalid selection. Please try again.\n")
+    
+    
+    
+def main():
+    """Controls the startup of program and flow of process."""
+    display_menu()
+    menu_choice = get_menu_choices()
+    
+    match menu_choice:
+        case "1":
+            character_info = character.create_character()
+            print(character_info)
+        case "2":
+            print("Load Existing Character")
+        case "3":
+            print("Exiting...")
+    
+if __name__ == "__main__":
+    main()
