@@ -1,4 +1,4 @@
-import random
+import random, json
 
 def create_character():
     """Function to create a new character from the user's selections."""
@@ -255,3 +255,31 @@ def get_starting_town():
     towns = ["Ashburg", "HordeStein", "Windwake"]
     selected_town = random.choice(towns)
     return selected_town
+
+def save_character(character):
+    """Saves created character's info to a local file."""
+    
+    #Converts the dictionary into a JSON string while preserving its structure.
+    character_file = json.dumps(character, indent=4)
+    
+    with open("character.txt", "w") as f:
+        f.write(character_file)
+        
+    print("Character successfully saved.")
+    
+def load_character():
+    """Loads exisiting character from local file."""
+    #Reads the saved string file and converts back into a dictionary for use.
+    
+    try:
+        with open("character.txt","r")as f:
+            character_file= f.read()
+        character = json.loads(character_file)
+        return character
+    except FileNotFoundError:
+        print("No exisiting character found.")
+        return None
+    except json.JSONDecodeError:
+        print("Unable to load character, the save file is empty or invalid")
+        return None
+        

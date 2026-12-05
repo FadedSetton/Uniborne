@@ -1,6 +1,6 @@
 # ==================================================
 # Program: Uniborne
-# Description: A retro-style interative character sheet meant to allow a user to track their character using pop up gui. 
+# Description: A retro-style interactive character sheet meant to allow a user to track their character using pop up gui. 
 # Stylization of very old retro RPG games using Unicode as a base design. 
 # Author: Christopher Munoz
 # Date: 12/2/2026
@@ -38,9 +38,12 @@ def main():
     match menu_choice:
         case "1":
             character_info = character.create_character()
+            character.save_character(character_info)
             print(character_info)
         case "2":
-            print("Load Existing Character")
+            character_info = character.load_character()
+            if character_info is not None:
+                print(character_info)
         case "3":
             print("Exiting...")
     
