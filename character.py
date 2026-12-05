@@ -1,3 +1,5 @@
+import random
+
 def create_character():
     """Function to create a new character from the user's selections."""
     
@@ -11,6 +13,13 @@ def create_character():
     stats = get_base_stats(job)
     stats = apply_race_bonus(race,stats)
     gold = get_base_gold(background)
+    level = 1
+    max_hp = 10 * stats["CON"]
+    max_mp = 10 * stats["INT"]
+    hp = max_hp
+    mp = max_mp
+    equipment = get_base_equipment(job)
+    inventory = get_starting_inventory(job)
     
     character = {
         "name" : name,
@@ -19,6 +28,13 @@ def create_character():
         "background" : background,
         "stats" : stats,
         "gold" : gold,
+        "level" : level,
+        "max_hp" : max_hp,
+        "max_mp" : max_mp,
+        "hp" : hp,
+        "mp" : mp,
+        "equipment" : equipment,
+        "inventory" : inventory
     }
     return character
     
@@ -150,7 +166,8 @@ def apply_race_bonus(race, stats):
             stats["CON"] += 3
         case "Goblin":
             stats["DEX"] += 3
-            stats["INT"] += 3
+            stats["INT"] += 1
+            stats["CON"] += 2
     return stats
 
 def get_base_gold(background):
@@ -171,3 +188,59 @@ def get_base_gold(background):
         case "Commoner":
             gold = 75
     return gold
+
+def get_base_equipment(job):
+    """Gives user's character their base gear based on selected job"""
+    
+    match job:
+        case "Warrior":
+            return {
+                "main_hand": "Iron Sword",
+                "off_hand": "Wooden Shield",
+                "head": "Iron Helmet",
+                "chest": "Iron Armor",
+                "legs": "Iron Greaves",
+                "feet": "Iron Boots"
+            }
+        case "Rogue":
+            return {
+                "main_hand": "Iron Dagger",
+                "off_hand": "Iron Dagger",
+                "head": "Leather Hood",
+                "chest": "Leather Armor",
+                "legs": "Leather Pants",
+                "feet": "Leather Shoes"
+            }
+        case "Wizard":
+            return {
+                "main_hand": "Wooden Staff",
+                "off_hand": "Novice Grimoire",
+                "head": "Novice Wizard Hat",
+                "chest": "Novice Robes",
+                "legs": "Cloth Pants",
+                "feet": "Cloth Shoes"
+            }
+        case "Ranger":
+            return {
+                "main_hand": "Wooden Longbow",
+                "off_hand": "Basic Quiver",
+                "head": "Leather Hood",
+                "chest": "Leather Tunic",
+                "legs": "Leather Greaves",
+                "feet": "Leather Shoes"
+            }
+            
+def get_starting_inventory(job):
+    """Give user their starter inventory items, If Ranger a set of arrow is given."""
+    
+    inventory = {
+        "Health Potions" : 5,
+        "Mana Potions" : 3,
+        "Bread" : 5,
+        "Torch" : 1
+    }
+    
+    if job == "Ranger":
+        inventory["Iron Arrows"] = 30
+    
+    return inventory
