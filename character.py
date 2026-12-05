@@ -11,7 +11,7 @@ def create_character():
     job = get_job()
     background = get_background()
     stats = get_base_stats(job)
-    stats = apply_race_bonus(race,stats)
+    stats = apply_race_bonus(race, stats)
     gold = get_base_gold(background)
     level = 1
     max_hp = 10 * stats["CON"]
@@ -20,6 +20,9 @@ def create_character():
     mp = max_mp
     equipment = get_base_equipment(job)
     inventory = get_starting_inventory(job)
+    town = get_starting_town()
+    
+    
     
     character = {
         "name" : name,
@@ -34,7 +37,8 @@ def create_character():
         "hp" : hp,
         "mp" : mp,
         "equipment" : equipment,
-        "inventory" : inventory
+        "inventory" : inventory,
+        "town" : town
     }
     return character
     
@@ -244,3 +248,10 @@ def get_starting_inventory(job):
         inventory["Iron Arrows"] = 30
     
     return inventory
+
+def get_starting_town():
+    """Chooses a random starting town for new character."""
+    
+    towns = ["Ashburg", "HordeStein", "Windwake"]
+    selected_town = random.choice(towns)
+    return selected_town
