@@ -8,12 +8,17 @@ def create_character():
     race = get_race()
     job = get_job()
     background = get_background()
+    stats = get_base_stats(job)
+    stats = apply_race_bonus(race,stats)
+    gold = get_base_gold(background)
     
     character = {
         "name" : name,
         "race" : race,
         "job" : job,
-        "background" : background
+        "background" : background,
+        "stats" : stats,
+        "gold" : gold,
     }
     return character
     
@@ -125,4 +130,44 @@ def get_base_stats(job):
                 "CHA": 5
             }
             
+def apply_race_bonus(race, stats):
+    """Applies bonus stat attributes based on user's selected race."""
+    #Each race gets a total of plus 6 to stats
     
+    match race:
+        case "Human":
+            stats["STR"] += 1
+            stats["DEX"] += 1
+            stats["CON"] += 1
+            stats["INT"] += 1
+            stats["WIS"] += 1
+            stats["CHA"] += 1
+        case "Elf":
+            stats["DEX"] += 3
+            stats["WIS"] += 3
+        case "Dwarf":
+            stats["STR"] += 3
+            stats["CON"] += 3
+        case "Goblin":
+            stats["DEX"] += 3
+            stats["INT"] += 3
+    return stats
+
+def get_base_gold(background):
+    """Applies base amount of gold to user based on selected background."""
+    gold = 0
+    
+    match background:
+        case "Wanderer":
+            gold = 50
+        case "Mercenary":
+            gold = 150
+        case "Noble":
+            gold = 300
+        case "Scholar":
+            gold = 125
+        case "Slums":
+            gold = 25
+        case "Commoner":
+            gold = 75
+    return gold
