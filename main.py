@@ -37,9 +37,12 @@ def main():
     
     match menu_choice:
         case "1":
-            character_info = character.create_character()
-            character.save_character(character_info)
-            print(character_info)
+            if character.confirm_new_character():
+                character_info = character.create_character()
+                character.save_character(character_info)
+                print(character_info)
+            else:
+                print("Character creation cancelled.")                
         case "2":
             character_info = character.load_character()
             if character_info is not None:

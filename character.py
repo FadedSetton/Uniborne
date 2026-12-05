@@ -283,3 +283,27 @@ def load_character():
         print("Unable to load character, the save file is empty or invalid")
         return None
         
+def confirm_new_character():
+    """Checks for exisiting save before letting user create a new character."""
+    #Meant to stop overwriting a exisiting character
+    
+    try:
+        with open("character.txt", "r") as f:
+            existing_save = f.read()
+    except FileNotFoundError:
+        return True
+    
+    if existing_save.strip() == "":
+        return True
+    
+    print("An exisiting Character was found.")
+    print("Creating a new character will overwrite existing save.")
+    
+    while True:
+        choice = input("Would you like to continue? (Y/N): ").strip().upper()
+        if choice == "Y":
+            return True
+        elif choice == "N":
+            return False
+        else:
+            print("Invalid choice. Please select (Y/N).")
