@@ -284,7 +284,7 @@ def load_character():
         return None
         
 def confirm_new_character():
-    """Checks for exisiting save before letting user create a new character."""
+    """Checks for existing save before letting user create a new character."""
     #Meant to stop overwriting a exisiting character
     
     try:

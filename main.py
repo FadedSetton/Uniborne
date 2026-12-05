@@ -32,23 +32,25 @@ def get_menu_choices():
     
 def main():
     """Controls the startup of program and flow of process."""
-    display_menu()
-    menu_choice = get_menu_choices()
-    
-    match menu_choice:
-        case "1":
-            if character.confirm_new_character():
-                character_info = character.create_character()
-                character.save_character(character_info)
-                print(character_info)
-            else:
-                print("Character creation cancelled.")                
-        case "2":
-            character_info = character.load_character()
-            if character_info is not None:
-                print(character_info)
-        case "3":
-            print("Exiting...")
+    while True:
+        display_menu()
+        menu_choice = get_menu_choices()
+        
+        match menu_choice:
+            case "1":
+                if character.confirm_new_character():
+                    character_info = character.create_character()
+                    character.save_character(character_info)
+                    print(character_info)
+                else:
+                    print("Character creation cancelled.")                
+            case "2":
+                character_info = character.load_character()
+                if character_info is not None:
+                    print(character_info)
+            case "3":
+                print("Exiting...")
+                break
     
 if __name__ == "__main__":
     main()
