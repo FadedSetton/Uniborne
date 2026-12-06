@@ -1,4 +1,4 @@
-import tkinter as tk
+import tkinter as tk, artwork
 
 def display_character(character):
     """Displays the user's character in a GUI."""
@@ -124,6 +124,18 @@ def display_character(character):
             fg="yellow",
         )
     gold_label.pack(pady=0)
+    
+    character_art = artwork.get_character_art(character["job"])
+    
+    artwork_label = tk.Label(
+        character_frame,
+        text=character_art,
+        font=("Consolas", 10),
+        bg="black",
+        fg="white",
+        justify="left"
+    )
+    artwork_label.pack(expand=True)
     
     
     
