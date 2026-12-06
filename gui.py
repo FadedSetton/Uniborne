@@ -5,6 +5,7 @@ def change_page(option, character_frame, character):
     for widget in character_frame.winfo_children():
         widget.destroy()
 
+    #Match/case for button selection each will bring user to a different page related to their character
     match option:
         case "CHARACTER":
             character_art = artwork.get_character_art(character["job"])
@@ -52,6 +53,45 @@ def change_page(option, character_frame, character):
                     fg="white"
                 )
                 item_label.pack(anchor="w", padx=15, pady=(0, 10))
+        
+        case "INVENTORY":
+            inventory = character["inventory"]
+            
+            inventory_title = tk.Label(
+                character_frame,
+                text= "INVENTORY",
+                font= ("Consolas", 18, "bold"),
+                bg="black",
+                fg="white",
+            )
+            inventory_title.pack(pady=15)
+            divider = tk.Frame(character_frame, bg="grey", height=1)
+            divider.pack(fill="x", padx=15, pady=(0, 10))
+            
+            for item, quantity in inventory.items():
+                item_frame = tk.Frame(character_frame, bg="black")
+                item_frame.pack(fill="x", padx=15, pady=(0,10))
+                
+                item_label = tk.Label(
+                    item_frame,
+                    text=item,
+                    font=("Consolas", 12),
+                    bg="black",
+                    fg="white"
+                )
+                item_label.pack(side="left")
+                
+                quantity_label = tk.Label(
+                    item_frame,
+                    text=f"x{quantity}",
+                    font=("Consolas", 12),
+                    bg="black",
+                    fg="grey"
+                )
+                quantity_label.pack(side="right")
+                
+        
+            
 
 
 def display_character(character):
