@@ -29,10 +29,39 @@ def display_character(character):
     main_frame.pack(fill="both", expand=True, padx=20, pady=10)
     
     #Creates two child frames for the main frame
-    character_frame = tk.Frame(main_frame, bg="black")
+    character_frame = tk.Frame(main_frame, bg="black", highlightbackground="grey", highlightthickness=1)
     navigation_frame = tk.Frame(main_frame, bg="black")
     character_frame.pack(side="left", fill="both", expand=True)
     navigation_frame.pack(side="right", fill="y", padx=10)
+    
+    #Adds labels to character_frame listing the character's name, race, job, and level
+    name_label = tk.Label(
+        info_frame,
+        text=character["name"],
+        font=("Consolas", 20, "bold"),
+        bg="black",
+        fg="white",
+    )
+    name_label.pack(pady=2.5)
+    
+    class_label = tk.Label(
+            info_frame,
+            text=f'{character["race"]} / {character["job"]} / LVL {character["level"]:02d}',
+            font=("Consolas", 14, "bold"),
+            bg="black",
+            fg="white",
+        )
+    class_label.pack(pady=0)
+    
+    level_label = tk.Label(
+            info_frame,
+            text=f'Level: {character["level"]}',
+            font=("Consolas", 14, "bold"),
+            bg="black",
+            fg="white",
+        )
+    level_label.pack(pady=0)
+
     
     #Adds a label to show health in a numerical way and a canvas for a health bar.
     hp_label = tk.Label(
@@ -84,35 +113,7 @@ def display_character(character):
         mp_bar.create_rectangle(x, 3, x+9, 19, fill="blue", outline="")
     mp_bar.pack(pady=5)
 
-    
-    #Adds labels to character_frame listing the character's name, race, job, level, and gold
-    name_label = tk.Label(
-        info_frame,
-        text=character["name"],
-        font=("Consolas", 20, "bold"),
-        bg="black",
-        fg="white",
-    )
-    name_label.pack(pady=2.5)
-    
-    class_label = tk.Label(
-            info_frame,
-            text=f'{character["race"]} | {character["job"]}',
-            font=("Consolas", 14, "bold"),
-            bg="black",
-            fg="white",
-        )
-    class_label.pack(pady=0)
-    
-    level_label = tk.Label(
-            info_frame,
-            text=f'Level: {character["level"]}',
-            font=("Consolas", 14, "bold"),
-            bg="black",
-            fg="white",
-        )
-    level_label.pack(pady=0)
-
+    #label for gold value
     gold_label = tk.Label(
             info_frame,
             text=f'Gold: {character["gold"]}',
