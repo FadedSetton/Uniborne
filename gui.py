@@ -30,9 +30,10 @@ def display_character(character):
     
     #Creates two child frames for the main frame
     character_frame = tk.Frame(main_frame, bg="black", highlightbackground="grey", highlightthickness=1)
-    navigation_frame = tk.Frame(main_frame, bg="black")
+    navigation_frame = tk.Frame(main_frame, bg="black", width=200, highlightbackground="grey", highlightthickness=1)
     character_frame.pack(side="left", fill="both", expand=True)
-    navigation_frame.pack(side="right", fill="y", padx=10)
+    navigation_frame.pack(side="right", fill="y", padx=(10, 0))
+    navigation_frame.pack_propagate(False)
     
     #Adds labels to character_frame listing the character's name, race, job, and level
     name_label = tk.Label(
@@ -137,7 +138,23 @@ def display_character(character):
     )
     artwork_label.pack(expand=True)
     
+    navigation_buttons = [
+        "CHARACTER",
+        "EQUIPMENT",
+        "INVENTORY",
+        "STATS",
+        "BACKGROUND"
+    ]
     
+    for buttons in navigation_buttons:
+        buttons = tk.Button(
+            navigation_frame,
+            text=buttons,
+            font=("Consolas", 14, "bold"),
+            bg="black",
+            fg="white"
+        )    
+        buttons.pack(fill="both", expand=True, padx=10, pady=8)
     
     #maintaining window
     window.mainloop()
