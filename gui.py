@@ -90,9 +90,56 @@ def change_page(option, character_frame, character):
                 )
                 quantity_label.pack(side="right")
                 
-        
-            
+        case "STATS":
+            stats = character["stats"]
 
+            stats_title = tk.Label(
+                character_frame,
+                text="STATS",
+                font= ("Consolas", 18, "bold"),
+                bg="black",
+                fg="white",
+            )
+            stats_title.pack(pady=15)
+            divider = tk.Frame(character_frame, bg="grey", height=1)
+            divider.pack(fill="x", padx=15, pady=(0, 10))
+            
+            for stat, value in stats.items():
+                stats_frame = tk.Frame(character_frame,bg="black")
+                stats_frame.pack(fill="x", padx=15, pady=18)
+                
+                stats_label = tk.Label(
+                    stats_frame,
+                    text=stat,
+                    font=("Consolas", 12, "bold"),
+                    bg="black",
+                    fg="white",
+                    width=4,
+                    anchor="w"
+                )
+                stats_label.pack(side="left")
+                
+                stat_width = (value / 25) * 220
+                
+                stats_bar = tk.Canvas(
+                    stats_frame,
+                    width=220,
+                    height=14,
+                    background="#333333",
+                    highlightthickness=0
+                )
+                stats_bar.create_rectangle(0, 0, stat_width, 14, fill="white", outline="")
+                stats_bar.pack(side="left")
+                
+                value_label = tk.Label(
+                    stats_frame,
+                    text=value,
+                    font=("Consolas", 12),
+                    bg="black",
+                    fg="white",
+                    width=3
+                )
+                value_label.pack(side="left", padx=10)
 
 def display_character(character):
     """Displays the user's character in a GUI."""
