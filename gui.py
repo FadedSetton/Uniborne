@@ -19,6 +19,39 @@ def change_page(option, character_frame, character):
             )
             artwork_label.pack(expand=True)
             
+        case "EQUIPMENT":
+            equipment = character["equipment"]
+            
+            equipment_title = tk.Label(
+                character_frame,
+                text= "EQUIPMENT",
+                font= ("Consolas", 18, "bold"),
+                bg="black",
+                fg="white",
+            )
+            equipment_title.pack(pady=15)
+            
+            divider = tk.Frame(character_frame, bg="grey", height=1)
+            divider.pack(fill="x", padx=15, pady=(0, 10))
+            
+            for slot, item in equipment.items():
+                slot_label = tk.Label(
+                    character_frame,
+                    text=slot.replace("_", " ").upper(),
+                    font=("Consolas", 10, "bold"),
+                    bg="black",
+                    fg="grey"
+                )
+                slot_label.pack(anchor="w", padx=15, pady=(8, 0))
+                
+                item_label = tk.Label(
+                    character_frame,
+                    text=item,
+                    font=("Consolas", 12),
+                    bg="black",
+                    fg="white"
+                )
+                item_label.pack(anchor="w", padx=15, pady=(0, 10))
 
 
 def display_character(character):
