@@ -53,30 +53,26 @@ def display_character(character):
         )
     class_label.pack(pady=0)
     
-    level_label = tk.Label(
-            info_frame,
-            text=f'Level: {character["level"]}',
-            font=("Consolas", 14, "bold"),
-            bg="black",
-            fg="white",
-        )
-    level_label.pack(pady=0)
-
+    #Hp frame to put number next to hp and not under
+    hp_frame = tk.Frame(info_frame, bg="black")
+    hp_frame.pack(pady=5)
     
     #Adds a label to show health in a numerical way and a canvas for a health bar.
     hp_label = tk.Label(
-        info_frame,
+        hp_frame,
         text=f'HP: {character["hp"]}/{character["max_hp"]}',
         font=("Consolas", 10, "bold"),
+        width=12,
+        anchor="w",
         bg="black",
         fg="white"
     )
-    hp_label.pack(pady=0)
+    hp_label.pack(side="left", padx=5)
 
     #Canvas to create a health bar, 
     hp_segments = int((character["hp"] / character["max_hp"]) * 24)
     hp_bar = tk.Canvas(
-        info_frame,
+        hp_frame,
         width=244,
         height=20,
         bg="black",
@@ -86,22 +82,28 @@ def display_character(character):
     for i in range(hp_segments):
         x = 3+(i * 10)
         hp_bar.create_rectangle(x, 3, x+9, 19, fill="red", outline="")
-    hp_bar.pack(pady=5)
+    hp_bar.pack(side="left")
+    
+    #Mp frame to put number next to hp and not under
+    mp_frame = tk.Frame(info_frame, bg="black")
+    mp_frame.pack(pady=5)
     
     #Adds a label to show mp in a numerical way and a canvas for a mp bar.
     mp_label = tk.Label(
-        info_frame,
+        mp_frame,
         text=f'MP: {character["mp"]}/{character["max_mp"]}',
         font=("Consolas", 10, "bold"),
+        width=12,
+        anchor="w",
         bg="black",
         fg="white"
     )
-    mp_label.pack(pady=0)
+    mp_label.pack(side="left", padx=5)
 
     #Canvas to create a mp bar, 
     mp_segments = int((character["mp"] / character["max_mp"]) * 24)
     mp_bar = tk.Canvas(
-        info_frame,
+        mp_frame,
         width=244,
         height=20,
         bg="black",
@@ -111,7 +113,7 @@ def display_character(character):
     for i in range(mp_segments):
         x = 3+(i * 10)
         mp_bar.create_rectangle(x, 3, x+9, 19, fill="blue", outline="")
-    mp_bar.pack(pady=5)
+    mp_bar.pack(side="left")
 
     #label for gold value
     gold_label = tk.Label(
@@ -127,4 +129,3 @@ def display_character(character):
     
     #maintaining window
     window.mainloop()
-     
