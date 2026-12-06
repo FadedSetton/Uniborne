@@ -108,6 +108,23 @@ def get_background():
         else:
             print("Selection invalid. Please select a number from list above.")
             
+def get_background_lore(background):
+    """Return lore of character's selected background."""
+    
+    match background:
+        case "Scholar":
+            return "Your thirst for knowledge led you to abandon most earthly ambitions in pursuit of expanding your mind."
+        case "Wanderer":
+            return "With no place to call home, you found that the world itself was the only real home you needed."
+        case "Noble":
+            return "Living on the stage of high society has taught you to be as cunning as you are proud."
+        case "Mercenary":
+            return "Life on a battlefield consisting of constant war and bloodshed has tempered your spirit and body."
+        case "Slums":
+            return "Being dealt a bad hand in life forced you to learn how to manipulate that hand to obtain a life worth living."
+        case "Commoner":
+            return "You've lived a common life. Nothing particularly good or bad has happened to you, yet the potential you hold is limitless."
+            
 def get_base_stats(job):
     """Returns base stats based on user's selected job"""
     #All stats added equal 60 points.

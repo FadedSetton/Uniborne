@@ -1,4 +1,4 @@
-import tkinter as tk, artwork
+import tkinter as tk, artwork, character as char
 
 def change_page(option, character_frame, character):
     """Changes window to show selected page based on button press."""
@@ -140,6 +140,42 @@ def change_page(option, character_frame, character):
                     width=3
                 )
                 value_label.pack(side="left", padx=10)
+        
+        case "BACKGROUND":
+            background = character["background"]
+            
+            background_title = tk.Label(
+                character_frame,
+                text= "BACKGROUND",
+                font= ("Consolas", 18, "bold"),
+                bg="black",
+                fg="white",
+            )
+            background_title.pack(pady=15)
+            divider = tk.Frame(character_frame, bg="grey", height=1)
+            divider.pack(fill="x", padx=15, pady=(0, 10))
+            
+            background_label = tk.Label(
+                character_frame,
+                text= background.upper(),
+                font=("Consolas", 16, "bold"),
+                bg="black",
+                fg="white"
+            )
+            background_label.pack(pady=15)
+            
+            lore = char.get_background_lore(background)
+            
+            lore_label = tk.Label(
+                character_frame,
+                text= lore,
+                font=("Consolas", 14),
+                bg="black",
+                fg="white",
+                wraplength= 280,
+                justify="left"
+            )
+            lore_label.pack(padx=15, pady=10)
 
 def display_character(character):
     """Displays the user's character in a GUI."""
