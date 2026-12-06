@@ -2,8 +2,24 @@ import tkinter as tk, artwork
 
 def change_page(option, character_frame, character):
     """Changes window to show selected page based on button press."""
-    
-    print(option)
+    for widget in character_frame.winfo_children():
+        widget.destroy()
+
+    match option:
+        case "CHARACTER":
+            character_art = artwork.get_character_art(character["job"])
+            
+            artwork_label = tk.Label(
+                character_frame,
+                text=character_art,
+                font=("Consolas", 10),
+                bg="black",
+                fg="white",
+                justify="left"
+            )
+            artwork_label.pack(expand=True)
+            
+
 
 def display_character(character):
     """Displays the user's character in a GUI."""
@@ -131,17 +147,7 @@ def display_character(character):
         )
     gold_label.pack(pady=0)
     
-    character_art = artwork.get_character_art(character["job"])
-    
-    artwork_label = tk.Label(
-        character_frame,
-        text=character_art,
-        font=("Consolas", 10),
-        bg="black",
-        fg="white",
-        justify="left"
-    )
-    artwork_label.pack(expand=True)
+    change_page("CHARACTER", character_frame, character)
     
     navigation_buttons = [
         "CHARACTER",
