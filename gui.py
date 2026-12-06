@@ -1,5 +1,10 @@
 import tkinter as tk, artwork
 
+def change_page(option, character_frame, character):
+    """Changes window to show selected page based on button press."""
+    
+    print(option)
+
 def display_character(character):
     """Displays the user's character in a GUI."""
     
@@ -146,15 +151,16 @@ def display_character(character):
         "BACKGROUND"
     ]
     
-    for buttons in navigation_buttons:
-        buttons = tk.Button(
+    for option in navigation_buttons:
+        button = tk.Button(
             navigation_frame,
-            text=buttons,
+            text=option,
             font=("Consolas", 14, "bold"),
             bg="black",
-            fg="white"
+            fg="white",
+            command=lambda option=option: change_page(option, character_frame, character)
         )    
-        buttons.pack(fill="both", expand=True, padx=10, pady=8)
+        button.pack(fill="both", expand=True, padx=10, pady=8)
     
     #maintaining window
     window.mainloop()
