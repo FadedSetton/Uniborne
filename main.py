@@ -5,7 +5,7 @@
 # Author: Christopher Munoz
 # Date: 12/2/2026
 # ==================================================
-import character 
+import character, gui 
 
 def display_menu():
     """Displays the start up terminal for the program."""
@@ -41,13 +41,13 @@ def main():
                 if character.confirm_new_character():
                     character_info = character.create_character()
                     character.save_character(character_info)
-                    print(character_info)
+                    gui.display_character(character_info)
                 else:
                     print("Character creation cancelled.")                
             case "2":
                 character_info = character.load_character()
                 if character_info is not None:
-                    print(character_info)
+                    gui.display_character(character_info)
             case "3":
                 print("Exiting...")
                 break
