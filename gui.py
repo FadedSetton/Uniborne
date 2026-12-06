@@ -20,7 +20,11 @@ def display_character(character):
     )
     title.pack(pady=20)
     
-    #Sets main frame for window
+    #Sets up frame for to hold character's name, race, job, level, gold, hp, and mp 
+    info_frame = tk.Frame(window, bg="black")
+    info_frame.pack(fill="x", padx=20,pady=5)
+    
+    #Sets main frame for window meant for character art
     main_frame = tk.Frame(window, bg="black")
     main_frame.pack(fill="both", expand=True, padx=20, pady=10)
     
@@ -30,9 +34,60 @@ def display_character(character):
     character_frame.pack(side="left", fill="both", expand=True)
     navigation_frame.pack(side="right", fill="y", padx=10)
     
+    #Adds a label to show health in a numerical way and a canvas for a health bar.
+    hp_label = tk.Label(
+        info_frame,
+        text=f'HP: {character["hp"]}/{character["max_hp"]}',
+        font=("Consolas", 10, "bold"),
+        bg="black",
+        fg="white"
+    )
+    hp_label.pack(pady=0)
+
+    #Canvas to create a health bar, 
+    hp_segments = int((character["hp"] / character["max_hp"]) * 24)
+    hp_bar = tk.Canvas(
+        info_frame,
+        width=244,
+        height=20,
+        bg="black",
+        highlightthickness=1,
+        highlightbackground="white"
+    )
+    for i in range(hp_segments):
+        x = 3+(i * 10)
+        hp_bar.create_rectangle(x, 3, x+9, 19, fill="red", outline="")
+    hp_bar.pack(pady=5)
+    
+    #Adds a label to show mp in a numerical way and a canvas for a mp bar.
+    mp_label = tk.Label(
+        info_frame,
+        text=f'MP: {character["mp"]}/{character["max_mp"]}',
+        font=("Consolas", 10, "bold"),
+        bg="black",
+        fg="white"
+    )
+    mp_label.pack(pady=0)
+
+    #Canvas to create a mp bar, 
+    mp_segments = int((character["mp"] / character["max_mp"]) * 24)
+    mp_bar = tk.Canvas(
+        info_frame,
+        width=244,
+        height=20,
+        bg="black",
+        highlightthickness=1,
+        highlightbackground="white"
+    )
+    for i in range(mp_segments):
+        x = 3+(i * 10)
+        mp_bar.create_rectangle(x, 3, x+9, 19, fill="blue", outline="")
+    mp_bar.pack(pady=5)
+
+    
     #Adds labels to character_frame listing the character's name, race, job, level, and gold
     name_label = tk.Label(
-        character_frame,
+        info_frame,
         text=character["name"],
         font=("Consolas", 20, "bold"),
         bg="black",
@@ -41,7 +96,7 @@ def display_character(character):
     name_label.pack(pady=2.5)
     
     class_label = tk.Label(
-            character_frame,
+            info_frame,
             text=f'{character["race"]} | {character["job"]}',
             font=("Consolas", 14, "bold"),
             bg="black",
@@ -50,7 +105,7 @@ def display_character(character):
     class_label.pack(pady=0)
     
     level_label = tk.Label(
-            character_frame,
+            info_frame,
             text=f'Level: {character["level"]}',
             font=("Consolas", 14, "bold"),
             bg="black",
@@ -59,15 +114,16 @@ def display_character(character):
     level_label.pack(pady=0)
 
     gold_label = tk.Label(
-            character_frame,
+            info_frame,
             text=f'Gold: {character["gold"]}',
             font=("Consolas", 14, "bold"),
             bg="black",
             fg="yellow",
         )
     gold_label.pack(pady=0)
-
     
     
+    
+    #maintaining window
     window.mainloop()
      
