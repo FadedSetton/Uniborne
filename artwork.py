@@ -137,3 +137,13 @@ def get_character_art(job):
         case _:
             return r"""
 """
+
+# ==================================================
+# RESOURCES AND REFERENCES
+# ==================================================
+
+# Character artwork style inspired by "Ascii Assassin" by Beiz86:
+# https://www.deviantart.com/beiz86/art/Ascii-Assassin-809582924
+
+# ChatGPT - Generation and refinement of ASCII and Unicode
+# character artwork for the four playable classes
