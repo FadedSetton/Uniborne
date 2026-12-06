@@ -13,7 +13,7 @@ def change_page(option, character_frame, character):
             artwork_label = tk.Label(
                 character_frame,
                 text=character_art,
-                font=("Consolas", 10),
+                font=("Consolas", 10, "bold"),
                 bg="black",
                 fg="white",
                 justify="left"
@@ -200,6 +200,30 @@ def display_character(character):
     #Sets up frame for to hold character's name, race, job, level, gold, hp, and mp 
     info_frame = tk.Frame(window, bg="black")
     info_frame.pack(fill="x", padx=20,pady=5)
+    
+    #Sets up footer frame to display the character's location
+    location_frame = tk.Frame(window, bg="black")
+    location_frame.pack(side="bottom", padx=20, pady=(0, 15))
+    divider = tk.Frame(location_frame, bg="grey", height=1)
+    divider.pack(fill="x", padx=15, pady=(0, 10))
+    
+    location_title = tk.Label(
+        location_frame,
+        text="CURRENT LOCATION",
+        font=("Consolas", 10, "bold"),
+        bg="black",
+        fg="grey"
+    )
+    location_title.pack(pady=0)
+    
+    location_label = tk.Label(
+        location_frame,
+        text= character["town"],
+        font=("Consolas", 16, "bold"),
+        bg="black",
+        fg="white"
+    )
+    location_label.pack(pady=0)
     
     #Sets main frame for window meant for character art
     main_frame = tk.Frame(window, bg="black")
