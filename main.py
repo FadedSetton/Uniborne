@@ -54,3 +54,10 @@ def main():
     
 if __name__ == "__main__":
     main()
+    
+# ==================================================
+# RESOURCES AND REFERENCES
+# ==================================================
+
+# Match/case statements:
+# https://www.w3schools.com/python/ref_keyword_case.asp

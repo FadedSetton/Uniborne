@@ -183,7 +183,7 @@ def display_character(character):
     #sets up base for the gui window.
     window = tk.Tk()
     window.title("UNIBORNE")
-    window.geometry("600x800")
+    window.geometry("600x825")
     window.configure(bg="black")
     window.resizable(False, False)
     
@@ -236,7 +236,7 @@ def display_character(character):
     navigation_frame.pack(side="right", fill="y", padx=(10, 0))
     navigation_frame.pack_propagate(False)
     
-    #Adds labels to character_frame listing the character's name, race, job, and level
+    #Adds labels to info_frame listing the character's name, race, job, and level
     name_label = tk.Label(
         info_frame,
         text=character["name"],
@@ -286,7 +286,7 @@ def display_character(character):
         hp_bar.create_rectangle(x, 3, x+9, 19, fill="red", outline="")
     hp_bar.pack(side="left")
     
-    #Mp frame to put number next to hp and not under
+    #Mp frame to put number next to mp and not under
     mp_frame = tk.Frame(info_frame, bg="black")
     mp_frame.pack(pady=5)
     
@@ -350,3 +350,32 @@ def display_character(character):
     
     #maintaining window
     window.mainloop()
+    
+# ==================================================
+# RESOURCES AND REFERENCES
+# ==================================================
+
+# Match/case statements:
+# https://www.w3schools.com/python/ref_keyword_case.asp
+
+# Dictionaries and nested dictionaries:
+# https://www.w3schools.com/python/python_dictionaries.asp
+# https://www.w3schools.com/python/python_dictionaries_nested.asp
+
+# Tkinter graphical user interface:
+# https://www.w3schools.com/python/python_tkinter.asp
+
+# Tkinter layout and widget positioning:
+# https://www.w3schools.com/python/python_tkinter_layout.asp
+
+# Tkinter labels:
+# https://www.w3schools.com/python/python_tkinter_label.asp
+
+# Tkinter canvas for HP, MP, and attribute bars:
+# https://www.w3schools.com/python/python_tkinter_canvas.asp
+
+# Tkinter navigation buttons:
+# https://www.w3schools.com/python/python_tkinter_button.asp
+
+# Lambda functions for navigation button commands:
+# https://www.w3schools.com/python/python_lambda.asp

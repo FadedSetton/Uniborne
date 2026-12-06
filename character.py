@@ -252,7 +252,7 @@ def get_base_equipment(job):
             }
             
 def get_starting_inventory(job):
-    """Give user their starter inventory items, If Ranger a set of arrow is given."""
+    """Give user their starter inventory items, If Ranger a set of arrows is given."""
     
     inventory = {
         "Health Potions" : 5,
@@ -285,7 +285,7 @@ def save_character(character):
     print("Character successfully saved.")
     
 def load_character():
-    """Loads exisiting character from local file."""
+    """Loads existing character from local file."""
     #Reads the saved string file and converts back into a dictionary for use.
     
     try:
@@ -294,7 +294,7 @@ def load_character():
         character = json.loads(character_file)
         return character
     except FileNotFoundError:
-        print("No exisiting character found.")
+        print("No existing character found.")
         return None
     except json.JSONDecodeError:
         print("Unable to load character, the save file is empty or invalid")
@@ -302,7 +302,7 @@ def load_character():
         
 def confirm_new_character():
     """Checks for existing save before letting user create a new character."""
-    #Meant to stop overwriting a exisiting character
+    #Meant to stop overwriting a existing character
     
     try:
         with open("character.txt", "r") as f:
@@ -313,7 +313,7 @@ def confirm_new_character():
     if existing_save.strip() == "":
         return True
     
-    print("An exisiting Character was found.")
+    print("An existing Character was found.")
     print("Creating a new character will overwrite existing save.")
     
     while True:
@@ -324,3 +324,24 @@ def confirm_new_character():
             return False
         else:
             print("Invalid choice. Please select (Y/N).")
+            
+# ==================================================
+# RESOURCES AND REFERENCES
+# ==================================================
+
+# Match/case statements:
+# https://www.w3schools.com/python/ref_keyword_case.asp
+
+# Dictionaries and nested dictionaries:
+# https://www.w3schools.com/python/python_dictionaries.asp
+# https://www.w3schools.com/python/python_dictionaries_nested.asp
+
+# Dungeons & Dragons inspiration for racial stat bonuses,
+# specifically for the Goblin race:
+# https://dnd5e.wikidot.com/lineage:goblin
+
+# JSON serialization and deserialization:
+# https://www.w3schools.com/python/python_json.asp
+
+# File handling for saving and loading character data:
+# https://www.w3schools.com/python/python_file_write.asp
