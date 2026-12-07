@@ -302,7 +302,7 @@ def load_character():
         
 def confirm_new_character():
     """Checks for existing save before letting user create a new character."""
-    #Meant to stop overwriting a existing character
+    #Meant to stop overwriting an existing character
     
     try:
         with open("character.txt", "r") as f:
@@ -345,3 +345,7 @@ def confirm_new_character():
 
 # File handling for saving and loading character data:
 # https://www.w3schools.com/python/python_file_write.asp
+
+# ChatGPT - Assistance with looking for typos, Assisted with
+# explaining the similarities of JavaScript's object function
+# to Pythons dictionaries so I could create the character's dict.

@@ -379,3 +379,7 @@ def display_character(character):
 
 # Lambda functions for navigation button commands:
 # https://www.w3schools.com/python/python_lambda.asp
+
+# ChatGPT - Assistance with looking for typos,
+# Assisted with explaining Tkinter and it's methods/properites.
+# Assisted with explaining how widgets are python's JSX.

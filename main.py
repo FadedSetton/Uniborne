@@ -61,3 +61,6 @@ if __name__ == "__main__":
 
 # Match/case statements:
 # https://www.w3schools.com/python/ref_keyword_case.asp
+
+# Chatgpt: Helped with how to cite my resources for my project,
+# and credit artist that was used for inspiration. 
