@@ -106,7 +106,7 @@ The following resources were used during the development of UNIBORNE. Code-speci
 
 - [ChatGPT](https://chatgpt.com/) — Used as a programming tutor to explain Python dictionaries in relation to JavaScript objects, Tkinter widgets and event-driven navigation in relation to my previous full-stack development experience, assist in guiding me how on what info to add and how to format this README, GUI design feedback, and spelling and syntax checks. ChatGPT also assisted with generating and refining the ASCII/Unicode character artwork for all four jobs. Artwork was heavily inspired by [Ascii Assassin by Beiz86] link above for credit.
 
-- AI assistance was primarily used as a learning resource throughout development mainly helping me make sure I understood W3Schools documentation and their use cases. I wrote, implemented, and tested the program myself, using AI guidance to better understand unfamiliar Python concepts and translate my previous web development experience into Python and Tkinter. 
+- AI assistance was primarily used as a learning resource throughout development mainly helping me make sure I understood W3Schools documentation and their use cases. I wrote, implemented, and tested the program myself, using AI guidance to better understand unfamiliar Python concepts and translate my previous web development experience into Python and Tkinter. Only AI generative work used was for the job artwork which is credit to original artist and stated above.
 
 ## Author
 
