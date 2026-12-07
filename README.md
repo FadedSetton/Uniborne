@@ -96,8 +96,8 @@ These features would build upon the existing character system while maintaining 
 
 - **GitHub Repository:** [UNIBORNE](https://github.com/FadedSetton/Uniborne)
 - **Live Site:** N/A — UNIBORNE uses Tkinter and runs locally as a desktop application.
-- **Code Demo Video:** [INSERT DEMO VIDEO URL]
-- **Code Walkthrough Video:** [INSERT WALKTHROUGH VIDEO URL]
+- **Code Demo Video:** [Watch Demo](https://youtu.be/vVcyAcDgmW0)
+- **Code Walkthrough Video:** [Watch Walkthrough](https://youtu.be/EGzgiwkFonA)
 
 ## Resources and Credits
 
